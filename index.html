@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who's Watching? - Netflix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="profile-page">
+    <nav class="netflix-logo-nav">
+        <h1 class="logo">NETFLIX</h1>
+    </nav>
+
+    <div class="profile-container" id="profileContainer">
+        <h2>Who's Watching?</h2>
+        <div class="profiles">
+            <a href="home.html" class="profile">
+                <div class="avatar-photo" style="background-image: url('profile-1.jpg');"></div>
+                <div class="name">Day 1 ❤️</div>
+            </a>
+            <a href="home.html" class="profile">
+                <div class="avatar-photo" style="background-image: url('profile-2.png');"></div>
+                <div class="name">1 Month 🌸</div>
+            </a>
+            <a href="home.html" class="profile">
+                <div class="avatar-photo" style="background-image: url('profile-3.jpg');"></div>
+                <div class="name">3 Months 💕</div>
+            </a>
+            <a href="home.html" class="profile">
+                <div class="avatar-photo" style="background-image: url('profile-4.png');"></div>
+                <div class="name">Forever 💍</div>
+            </a>
+        </div>
+        <button class="manage-btn">MANAGE PROFILES</button>
+    </div>
+
+    <!-- ===== PIN GATE ===== -->
+    <div class="pin-overlay" id="pinOverlay">
+        <div class="pin-box" id="pinBox">
+            <button class="pin-close" id="pinClose">✕</button>
+            <div class="pin-avatar" id="pinAvatar"></div>
+            <div class="pin-name" id="pinName">Day 1 ❤️</div>
+            <div class="pin-subtitle">Enter your PIN to continue</div>
+            <div class="pin-dots">
+                <span class="pin-dot" id="dot-0"></span>
+                <span class="pin-dot" id="dot-1"></span>
+                <span class="pin-dot" id="dot-2"></span>
+                <span class="pin-dot" id="dot-3"></span>
+            </div>
+            <div class="pin-error-msg" id="pinError">Incorrect PIN. Try again.</div>
+            <div class="pin-pad">
+                <button class="pin-key" data-val="1">1</button>
+                <button class="pin-key" data-val="2">2</button>
+                <button class="pin-key" data-val="3">3</button>
+                <button class="pin-key" data-val="4">4</button>
+                <button class="pin-key" data-val="5">5</button>
+                <button class="pin-key" data-val="6">6</button>
+                <button class="pin-key" data-val="7">7</button>
+                <button class="pin-key" data-val="8">8</button>
+                <button class="pin-key" data-val="9">9</button>
+                <button class="pin-key pin-key-special" id="pinDel">⌫</button>
+                <button class="pin-key" data-val="0">0</button>
+                <button class="pin-key pin-key-special">💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MUSIC PLAYER ===== -->
+    <div class="music-player mp-hidden" id="musicPlayer">
+        <div class="mp-art">🎵</div>
+        <div class="mp-info">
+            <div class="mp-title">Our Song</div>
+            <div class="mp-artist">♥ For Chinmayee</div>
+        </div>
+        <button class="mp-btn" id="mpToggle"><i class="fas fa-play"></i></button>
+        <div class="mp-vol-wrap">
+            <i class="fas fa-volume-low mp-vol-icon"></i>
+            <input type="range" class="mp-vol" id="mpVol" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <audio id="bgAudio" src="music/our-song.mp3" loop preload="none"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

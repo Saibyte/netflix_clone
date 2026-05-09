@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix N Logo Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        .animation-container {
+            perspective: 1000px;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .netflix-n {
+            position: relative;
+            width: 220px;
+            height: 280px;
+        }
+
+        /* Left vertical bar */
+        .bar-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 32px;
+            height: 280px;
+            background: linear-gradient(to right, #E50914 0%, #FF0000 50%, #E50914 100%);
+            border-radius: 2px;
+            animation: slideLeftBar 5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: inset 2px 0 10px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(229, 9, 20, 0.5);
+        }
+
+        /* Right vertical bar */
+        .bar-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 32px;
+            height: 280px;
+            background: linear-gradient(to left, #8B0000 0%, #B20710 50%, #8B0000 100%);
+            border-radius: 2px;
+            animation: slideRightBar 5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: inset -2px 0 10px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        /* Diagonal middle bar */
+        .bar-middle {
+            position: absolute;
+            left: 28px;
+            top: 0;
+            width: 42px;
+            height: 280px;
+            background: linear-gradient(135deg, #8B0000 0%, #E50914 50%, #8B0000 100%);
+            border-radius: 1px;
+            transform-origin: center center;
+            animation: slideDiagonalBar 5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: 0 12px 25px rgba(139, 0, 0, 0.6);
+            clip-path: polygon(0% 0%, 100% 100%, 100% 100%, 0% 0%);
+        }
+
+        /* Animation for left bar - slides in from left */
+        @keyframes slideLeftBar {
+            0% {
+                transform: translateX(-120px) scaleX(0.2);
+                opacity: 0;
+            }
+            12% {
+                transform: translateX(0) scaleX(1);
+                opacity: 1;
+            }
+            80% {
+                transform: translateX(0) scaleX(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0) scaleX(1);
+                opacity: 0;
+            }
+        }
+
+        /* Animation for right bar - slides in from right */
+        @keyframes slideRightBar {
+            0% {
+                transform: translateX(120px) scaleX(0.2);
+                opacity: 0;
+            }
+            24% {
+                transform: translateX(0) scaleX(1);
+                opacity: 1;
+            }
+            80% {
+                transform: translateX(0) scaleX(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0) scaleX(1);
+                opacity: 0;
+            }
+        }
+
+        /* Animation for diagonal middle bar - slides and transforms */
+        @keyframes slideDiagonalBar {
+            0% {
+                transform: translateY(-150px) skewX(-25deg) scaleX(0.1);
+                opacity: 0;
+            }
+            18% {
+                transform: translateY(0) skewX(-24deg) scaleX(1);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(0) skewX(-24deg) scaleX(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) skewX(-24deg) scaleX(1);
+                opacity: 0;
+            }
+        }
+
+        .info {
+            position: absolute;
+            bottom: 30px;
+            color: #888;
+            font-size: 14px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .restart-btn {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: #E50914;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .restart-btn:hover {
+            background: #FF0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="animation-container">
+        <div class="netflix-n">
+            <div class="bar-left"></div>
+            <div class="bar-right"></div>
+            <div class="bar-middle"></div>
+        </div>
+        <div class="info">Netflix N Logo Animation - 5 seconds</div>
+    </div>
+
+    <button class="restart-btn" onclick="location.reload()">Restart Animation</button>
+</body>
+</html>

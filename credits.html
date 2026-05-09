@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits — Life of Chinmayee </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="credits-page">
+    <div class="credits-container">
+        <div class="credits-left">
+            <div class="credits-poster" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&q=80')"></div>
+        </div>
+        <div class="credits-right">
+            <div class="credits-scroll" id="creditsScroll">
+                <div class="credit-row"><span class="credit-role">Directed by</span><span class="credit-name">God</span></div>
+                <div class="credit-row section-label"><span>Cast</span></div>
+                <div class="credit-row"><span class="credit-role">Boyfriend</span><span class="credit-name">Sai</span></div>
+                <div class="credit-row"><span class="credit-role">Girlfriend</span><span class="credit-name">Chinmayee</span></div>
+                <div class="credit-divider"></div>
+                <div class="credit-row"><span class="credit-role">Written by</span><span class="credit-name">Fate & Destiny</span></div>
+                <div class="credit-row"><span class="credit-role">Produced by</span><span class="credit-name">Patience & Support</span></div>
+                <div class="credit-row"><span class="credit-role">Director of Photography</span><span class="credit-name">Our Camera Rolls</span></div>
+                <div class="credit-row"><span class="credit-role">Location</span><span class="credit-name">Our Favourite Places</span></div>
+                <div class="credit-row"><span class="credit-role">Chief Editor</span><span class="credit-name">Our Favorite Memories</span></div>
+                <div class="credit-row"><span class="credit-role">Soundtrack</span><span class="credit-name">Melodies of Us</span></div>
+                <div class="credit-row"><span class="credit-role">Executive Producers</span><span class="credit-name">Shared Future Plans</span></div>
+                <div class="credit-row"><span class="credit-role">Technical Advisor</span><span class="credit-name">Honest Communication</span></div>
+                <div class="credit-row"><span class="credit-role">Catering by</span><span class="credit-name">Midnight Cravings</span></div>
+                <div class="credit-row"><span class="credit-role">Stunt Coordinators</span><span class="credit-name">Arguments & Fights</span></div>
+                <div class="credit-row"><span class="credit-role">Time Management</span><span class="credit-name">"Five more minutes"</span></div>
+                <div class="credit-row"><span class="credit-role">Wardrobe Designer</span><span class="credit-name">Each Other's Dresses</span></div>
+                <div class="credit-row"><span class="credit-role">Chief Motivator</span><span class="credit-name">Family & Friends</span></div>
+                <div class="credit-row"><span class="credit-role">Script Consultants</span><span class="credit-name">Our Everyday Magic</span></div>
+                <div class="credit-row"><span class="credit-role">VFX & Graphics</span><span class="credit-name">Better Posture Checks</span></div>
+                <div class="credit-row"><span class="credit-role">Hair & Makeup</span><span class="credit-name">The Eachother's Care</span></div>
+                <div class="credit-row"><span class="credit-role">Special Thanks</span><span class="credit-name">Every Laugh & Every Tear</span></div>
+                <div class="credit-divider"></div>
+                <div class="credit-final">
+                    <p>This series is dedicated to</p>
+                    <p class="credit-dedication">Chinmayee 🎂</p>
+                    <p>on her Birthday</p>
+                    <p class="credit-love">Happy Birthday, My Love 💕</p>
+                    <p style="color:#666; margin-top:2rem;">— Sai</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="home.html" class="credits-home-btn">← Back to Home</a>
+
+    <!-- ===== MUSIC PLAYER ===== -->
+    <div class="music-player mp-hidden" id="musicPlayer">
+        <div class="mp-art">🎵</div>
+        <div class="mp-info">
+            <div class="mp-title">Our Song</div>
+            <div class="mp-artist">♥ For Chinmayee</div>
+        </div>
+        <button class="mp-btn" id="mpToggle"><i class="fas fa-play"></i></button>
+        <div class="mp-vol-wrap">
+            <i class="fas fa-volume-low mp-vol-icon"></i>
+            <input type="range" class="mp-vol" id="mpVol" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <audio id="bgAudio" src="music/our-song.mp3" loop preload="none"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

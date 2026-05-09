@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life of Chinmayee — Netflix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="home-page">
+
+    <!-- ===== VIDEO PLAYER OVERLAY ===== -->
+    <div class="player-overlay" id="playerOverlay">
+        <div class="player-topbar">
+            <button class="player-back" id="playerBack"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+        <video class="player-video" id="playerVideo" playsinline></video>
+        <div class="player-photo" id="playerPhoto" style="display:none"></div>
+        <div class="player-controls">
+            <div class="player-progress-bar"><div class="player-progress-fill" id="progressFill"></div></div>
+            <div class="player-btns">
+                <button class="pbtn"><i class="fas fa-backward-step"></i></button>
+                <button class="pbtn pbtn-play" id="playPauseBtn"><i class="fas fa-pause"></i></button>
+                <button class="pbtn"><i class="fas fa-forward-step"></i></button>
+                <button class="pbtn"><i class="fas fa-volume-high"></i></button>
+                <div class="player-title-info" id="playerTitleInfo">Our Story</div>
+                <button class="pbtn" style="margin-left:auto"><i class="fas fa-expand"></i></button>
+            </div>
+        </div>
+        <div class="player-heart" id="playerHeart">❤️</div>
+    </div>
+
+    <!-- ===== LOVE LETTER MODAL ===== -->
+    <div class="modal-overlay" id="loveLetterModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal">✕</button>
+            <div class="modal-emoji">💕</div>
+            <h2 class="modal-title">Happy Birthday, Chinmayee 🎂</h2>
+            <div class="modal-body">
+                <p>On this special day, I just want you to know that every moment with you feels like the best scene in the most beautiful film ever made.</p>
+                <p>You are my favourite story, my favourite adventure, and my favourite everything. 🌟</p>
+                <p>From all our laughs to our quiet moments — I'd replay every single one, a thousand times over.</p>
+                <p>This little website is just a tiny way of saying — <em>you deserve the whole world.</em> 🌍</p>
+                <p class="sig">— Forever yours, Sai 💫</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <h1 class="logo">NETFLIX</h1>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">TV Shows</a></li>
+                <li><a href="#">Movies</a></li>
+                <li><a href="memories.html">Memories 💕</a></li>
+                <li><a href="#" id="myListLink">My List</a></li>
+                <li><a href="credits.html">Credits</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-bell"></i>
+            <div class="nav-profile">
+                <div class="avatar-small" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80');"></div>
+                <i class="fas fa-caret-down"></i>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="home.html">🏠 Home</a>
+        <a href="memories.html">💕 Memories</a>
+        <a href="credits.html">🎬 Credits</a>
+        <a href="index.html">👤 Switch Profile</a>
+    </nav>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero" id="heroSection">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" crossorigin="anonymous" poster="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=1920&q=80">
+            <source src="videos/main-hero.mp4" type="video/mp4">
+            Your browser does not support the hero video.
+        </video>
+        <div class="hero-content">
+            <div class="hero-series-tag"><i class="fas fa-bookmark"></i> N SERIES</div>
+            <h1 class="hero-title">Life of Chinmayee<br></h1>
+            <p class="hero-desc">A beautiful, ongoing series about a girl who found a man and never looked back. Every episode better than the last. 💕</p>
+            <div class="hero-btns">
+                <button class="btn btn-play" id="heroPlayBtn"><i class="fas fa-play"></i> Play</button>
+                <button class="btn btn-info" id="heroInfoBtn"><i class="fas fa-info-circle"></i> More Info</button>
+            </div>
+        </div>
+        <div class="hero-fade"></div>
+    </header>
+
+    <!-- ===== COUNTDOWN STRIP ===== -->
+    <div class="countdown-strip">
+        <span class="cd-label">🎂 Chinmayee's Birthday</span>
+        <div class="cd-boxes">
+            <div class="cdbox"><span id="cd-d">--</span><label>Days</label></div>
+            <div class="cdsep">:</div>
+            <div class="cdbox"><span id="cd-h">--</span><label>Hrs</label></div>
+            <div class="cdsep">:</div>
+            <div class="cdbox"><span id="cd-m">--</span><label>Mins</label></div>
+            <div class="cdsep">:</div>
+            <div class="cdbox"><span id="cd-s">--</span><label>Secs</label></div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- Popular on Netflix -->
+        <div class="row">
+            <h2 class="row-title">Popular on Netflix</h2>
+            <div class="row-posters">
+                <div class="poster-card" data-title="Chapter 01 — Before You" data-slug="the-beginning" data-preview="videos/the-beginning.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/the-beginning.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/the-beginning.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns">
+                                <button class="ph-play"><i class="fas fa-play"></i></button>
+                                <button class="ph-like"><i class="fas fa-heart"></i></button>
+                            </div>
+                            <div class="ph-title">Chapter 01 — Before You</div>
+                            <div class="ph-meta"><span class="match">98% Match</span> <span>2023</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 02 — The Nights Stayed Longer" data-slug="golden-evenings" data-preview="videos/golden-evenings.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/golden-evenings.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/golden-evenings.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 02 — The Nights Stayed Longer</div>
+                            <div class="ph-meta"><span class="match">❤️ 100% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 03 — Somewhere Between Us" data-slug="our-adventures" data-preview="videos/our-adventures.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/our-adventures.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/our-adventures.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 03 — Somewhere Between Us</div>
+                            <div class="ph-meta"><span class="match">99% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 04 — Places We Never Planned" data-slug="wanderlust" data-preview="videos/wanderlust.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/wanderlust.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/wanderlust.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 04 — Places We Never Planned</div>
+                            <div class="ph-meta"><span class="match">97% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 05 — Tides That Found Me" data-slug="ocean-of-love" data-preview="videos/ocean-of-love.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/ocean-of-love.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/ocean-of-love.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 05 — Tides That Found Me</div>
+                            <div class="ph-meta"><span class="match">❤️ 100% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 06 — 2AM & Still Talking" data-slug="midnight-talks" data-preview="videos/midnight-talks.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/midnight-talks.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/midnight-talks.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 06 — 2AM & Still Talking</div>
+                            <div class="ph-meta"><span class="match">96% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recently Watched -->
+        <div class="row">
+            <h2 class="row-title">Recently Watched</h2>
+            <div class="row-posters">
+                <div class="poster-card" data-title="Chapter 07 — Where Silence Felt Safe" data-slug="serenity" data-preview="videos/serenity.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/serenity.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/serenity.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 07 — Where Silence Felt Safe</div>
+                            <div class="ph-meta"><span class="match">98% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 08 — The Roads We Took" data-slug="into-the-wild" data-preview="videos/into-the-wild.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/into-the-wild.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/into-the-wild.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 08 — The Roads We Took</div>
+                            <div class="ph-meta"><span class="match">95% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 09 — Lights Looked Better With You" data-slug="city-lights" data-preview="videos/city-lights.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/city-lights.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/city-lights.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 09 — Lights Looked Better With You</div>
+                            <div class="ph-meta"><span class="match">❤️ 100% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 10 — Every Turn Led Back To You" data-slug="road-trip" data-preview="videos/road-trip.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/road-trip.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/road-trip.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 10 — Every Turn Led Back To You</div>
+                            <div class="ph-meta"><span class="match">97% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 11 — The Closest Thing To Heaven" data-slug="peak-happiness" data-preview="videos/peak-happiness.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/peak-happiness.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/peak-happiness.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 11 — The Closest Thing To Heaven</div>
+                            <div class="ph-meta"><span class="match">99% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 12 — If Tomorrow Has Us" data-slug="our-future" data-preview="videos/our-future.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/our-future.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/our-future.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 12 — If Tomorrow Has Us</div>
+                            <div class="ph-meta"><span class="match">❤️ 100% Match</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coming Soon -->
+        <div class="row">
+            <h2 class="row-title">Coming Soon ✨</h2>
+            <div class="row-posters">
+                <div class="poster-card" data-title="Chapter 13 — Summers We Haven’t Lived Yet" data-slug="beach-chapter" data-preview="videos/beach-chapter.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/beach-chapter.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/beach-chapter.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 13 — Summers We Haven’t Lived Yet</div>
+                            <div class="ph-meta"><span style="color:#aaa">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 14 — Someday Above The Clouds" data-slug="summit-together" data-preview="videos/summit-together.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/summit-together.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/summit-together.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 14 — Someday Above The Clouds</div>
+                            <div class="ph-meta"><span style="color:#aaa">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 15 — The Next Beautiful Chapter" data-slug="new-horizons" data-preview="videos/new-horizons.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/new-horizons.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/new-horizons.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 15 — The Next Beautiful Chapter</div>
+                            <div class="ph-meta"><span style="color:#aaa">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 16 — The Life I Dream In" data-slug="dreamscape" data-preview="videos/dreamscape.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/dreamscape.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/dreamscape.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 16 — The Life I Dream In</div>
+                            <div class="ph-meta"><span style="color:#aaa">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="poster-card" data-title="Chapter 17 — Until The Music Ends" data-slug="our-song" data-preview="videos/our-song.mp4">
+                    <video class="poster-video-thumb" muted preload="metadata" playsinline src="videos/our-song.mp4"></video>
+                    <div class="poster-hover">
+                        <video class="ph-video" muted loop playsinline src="videos/our-song.mp4"></video>
+                        <div class="ph-info">
+                            
+                            <div class="ph-btns"><button class="ph-play"><i class="fas fa-play"></i></button><button class="ph-like"><i class="fas fa-heart"></i></button></div>
+                            <div class="ph-title">Chapter 17 — Until The Music Ends</div>
+                            <div class="ph-meta"><span style="color:#aaa">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credits CTA -->
+        <div class="credits-cta">
+            <a href="credits.html" class="credits-btn">🎬 Watch the Full Credits</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Made with ❤️ by Sai, for Chinmayee's Birthday 🎂</p>
+    </footer>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ===== MUSIC PLAYER ===== -->
+    <div class="music-player mp-hidden" id="musicPlayer">
+        <div class="mp-art">🎵</div>
+        <div class="mp-info">
+            <div class="mp-title">Our Song</div>
+            <div class="mp-artist">♥ For Chinmayee</div>
+        </div>
+        <button class="mp-btn" id="mpToggle"><i class="fas fa-play"></i></button>
+        <div class="mp-vol-wrap">
+            <i class="fas fa-volume-low mp-vol-icon"></i>
+            <input type="range" class="mp-vol" id="mpVol" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <audio id="bgAudio" src="music/our-song.mp3" loop preload="none"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

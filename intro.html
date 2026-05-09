@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Life of Chinmayee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-page">
+    <div class="intro-container">
+        <div class="netflix-logo-anim">
+            <span class="n-line n-line-left"></span>
+            <span class="n-line n-line-center"></span>
+            <span class="n-line n-line-right"></span>
+        </div>
+        <div class="spectrum-container">
+            <div class="spectrum-line" style="--i:1;"></div>
+            <div class="spectrum-line" style="--i:2;"></div>
+            <div class="spectrum-line" style="--i:3;"></div>
+            <div class="spectrum-line" style="--i:4;"></div>
+            <div class="spectrum-line" style="--i:5;"></div>
+            <div class="spectrum-line" style="--i:6;"></div>
+            <div class="spectrum-line" style="--i:7;"></div>
+            <div class="spectrum-line" style="--i:8;"></div>
+            <div class="spectrum-line" style="--i:9;"></div>
+            <div class="spectrum-line" style="--i:10;"></div>
+            <div class="spectrum-line" style="--i:11;"></div>
+            <div class="spectrum-line" style="--i:12;"></div>
+            <div class="spectrum-line" style="--i:13;"></div>
+            <div class="spectrum-line" style="--i:14;"></div>
+            <div class="spectrum-line" style="--i:15;"></div>
+        </div>
+    </div>
+    <audio id="introSound" src="music/netflix-intro.mp3" preload="auto"></audio>
+    <script>
+        // Try to play sound immediately, but handle browser autoplay restrictions
+        const sound = document.getElementById('introSound');
+        document.addEventListener('click', () => {
+            sound.play().catch(() => {});
+        }, { once: true });
+
+        // Auto-play attempt
+        window.addEventListener('load', () => {
+            sound.play().catch(() => {
+                console.log("Autoplay blocked. Sound will play on first click.");
+            });
+        });
+
+        setTimeout(() => { 
+            window.location.href = 'index.html'; 
+        }, 4000);
+    </script>
+</body>
+</html>

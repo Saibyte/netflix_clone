@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode — Life of Chinmayee</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="episode-page">
+    <!-- Full-screen video player overlay (shared across pages) -->
+    <div class="player-overlay" id="playerOverlay">
+        <div class="player-topbar" id="playerTopBar">
+            <button class="player-back" id="playerBack"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+        <video class="player-video" id="playerVideo" playsinline></video>
+        <div class="player-photo" id="playerPhoto"></div>
+        <div class="player-controls" id="playerControls">
+            <div class="player-progress-bar">
+                <div class="player-progress-fill" id="progressFill"></div>
+            </div>
+            <div class="player-btns">
+                <button class="pbtn pbtn-play" id="playPauseBtn"><i class="fas fa-pause"></i></button>
+                <button class="pbtn"><i class="fas fa-step-forward"></i></button>
+                <button class="pbtn"><i class="fas fa-volume-up"></i></button>
+                <div class="player-title-info" id="playerTitleInfo">Our Story</div>
+                <div class="player-heart" id="playerHeart">❤️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <h1 class="logo">NETFLIX</h1>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="memories.html">Memories 💕</a></li>
+                <li><a href="credits.html">Credits</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-bell"></i>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="home.html">🏠 Home</a>
+        <a href="memories.html">💕 Memories</a>
+        <a href="credits.html">🎬 Credits</a>
+        <a href="index.html">👤 Switch Profile</a>
+    </nav>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- ===== VIDEO SECTION ===== -->
+    <div class="ep-video-wrap" id="epWrap">
+        <video id="epVideo" playsinline preload="metadata"></video>
+        <div class="ep-video-poster" id="epPoster"></div>
+        <div class="ep-play-overlay" id="epPlayOverlay">
+            <div class="ep-play-circle">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== EPISODE CONTENT ===== -->
+    <div class="ep-content">
+        <div class="ep-breadcrumb">
+            <a href="home.html">← Back to Life of Chinmayee</a>
+        </div>
+
+        <div class="ep-series-label">N SERIES · LIFE OF CHINMAYEE</div>
+        <h1 class="ep-title" id="epTitleEl">Episode Title</h1>
+
+        <div class="ep-meta">
+            <span id="epEpEl">Season 1, Episode 1</span>
+            <span>•</span>
+            <span class="ep-match" id="epMatchEl">98% Match</span>
+            <span>•</span>
+            <span>2023–Present</span>
+        </div>
+
+        <div class="ep-note" id="epNoteEl">
+            <p>Loading love note…</p>
+        </div>
+
+        <div class="ep-actions">
+            <button class="ep-btn ep-btn-play" id="epPlayBtn">
+                <i class="fas fa-play"></i> Play
+            </button>
+            <button class="ep-btn ep-btn-next" id="epNextBtn">
+                <i class="fas fa-forward-step"></i> Next Episode
+            </button>
+            <a href="home.html" class="ep-btn ep-btn-home">
+                <i class="fas fa-home"></i> Home
+            </a>
+        </div>
+
+        <!-- Episode Thumbnails Row -->
+        <div class="ep-episodes-row">
+            <div class="ep-episodes-title">All Episodes</div>
+            <div class="ep-thumbs" id="epThumbs">
+                <!-- Populated by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MUSIC PLAYER ===== -->
+    <div class="music-player mp-hidden" id="musicPlayer">
+        <div class="mp-art">🎵</div>
+        <div class="mp-info">
+            <div class="mp-title">Our Song</div>
+            <div class="mp-artist">♥ For Chinmayee</div>
+        </div>
+        <button class="mp-btn" id="mpToggle"><i class="fas fa-play"></i></button>
+        <div class="mp-vol-wrap">
+            <i class="fas fa-volume-low mp-vol-icon"></i>
+            <input type="range" class="mp-vol" id="mpVol" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <audio id="bgAudio" src="music/our-song.mp3" loop preload="none"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
